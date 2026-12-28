@@ -1526,6 +1526,311 @@
       }
     }
   },
+  "help.alertivity": {
+  "extractionState": "manual",
+  "localizations": {
+    "en": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity Help"
+      }
+    },
+    "de": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity-Hilfe"
+      }
+    },
+    "fr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aide Alertivity"
+      }
+    },
+    "ja": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivityヘルプ"
+      }
+    },
+    "zh-Hans": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity 帮助"
+      }
+    },
+    "ar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "مساعدة Alertivity"
+      }
+    },
+    "bn": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity সহায়তা"
+      }
+    },
+    "ca": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ajuda de l’Alertivity"
+      }
+    },
+    "cs": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nápověda k Alertivity"
+      }
+    },
+    "da": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hjælp til Alertivity"
+      }
+    },
+    "el": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Βοήθεια για το Alertivity"
+      }
+    },
+    "en-AU": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity Help"
+      }
+    },
+    "en-CA": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity Help"
+      }
+    },
+    "en-GB": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity Help"
+      }
+    },
+    "es": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ayuda de Alertivity"
+      }
+    },
+    "es-MX": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ayuda de Alertivity"
+      }
+    },
+    "fi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity-ohje"
+      }
+    },
+    "fr-CA": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aide Alertivity"
+      }
+    },
+    "gu": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity સહાય"
+      }
+    },
+    "he": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "עזרה עבור Alertivity"
+      }
+    },
+    "hi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity सहायता"
+      }
+    },
+    "hr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Pomoć za Alertivity"
+      }
+    },
+    "hu": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity súgó"
+      }
+    },
+    "id": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bantuan Alertivity"
+      }
+    },
+    "it": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aiuto Alertivity"
+      }
+    },
+    "kn": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity ಸಹಾಯ"
+      }
+    },
+    "ko": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity 도움말"
+      }
+    },
+    "ml": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity സഹായം"
+      }
+    },
+    "mr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity मदत"
+      }
+    },
+    "ms": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bantuan Alertivity"
+      }
+    },
+    "nb": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hjelp for Alertivity"
+      }
+    },
+    "nl": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity-help"
+      }
+    },
+    "or": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity ସହାୟତା"
+      }
+    },
+    "pa": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity ਸਹਾਇਤਾ"
+      }
+    },
+    "pl": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Pomoc Alertivity"
+      }
+    },
+    "pt-BR": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ajuda do Alertivity"
+      }
+    },
+    "pt-PT": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ajuda do Alertivity"
+      }
+    },
+    "ro": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ajutor Alertivity"
+      }
+    },
+    "ru": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Справка Alertivity"
+      }
+    },
+    "sk": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Pomocník pre Alertivity"
+      }
+    },
+    "sl": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Pomoč za Alertivity"
+      }
+    },
+    "sv": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hjälp för Alertivity"
+      }
+    },
+    "ta": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity உதவி"
+      }
+    },
+    "te": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity సహాయం"
+      }
+    },
+    "th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "วิธีใช้ Alertivity"
+      }
+    },
+    "tr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity Yardımı"
+      }
+    },
+    "uk": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Довідка Alertivity"
+      }
+    },
+    "ur": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity مدد"
+      }
+    },
+    "vi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Trợ giúp Alertivity"
+      }
+    },
+    "zh-Hant": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertivity 輔助說明"
+      }
+    }
+  }
+},
   "feedback.send": {
     "extractionState": "manual",
     "localizations": {

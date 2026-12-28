@@ -85,7 +85,7 @@ final class AlertivityUITests: XCTestCase {
         XCTAssertFalse(app.windows["Activity Simulator"].exists)
 
         app.menuBars.menuBarItems["Help"].click()
-        for title in ["Getting Started…", "Write Review…", "Send Feedback…"] {
+        for title in ["Alertivity Help", "Getting Started…", "Write Review…", "Send Feedback…"] {
             XCTAssertTrue(app.menuItems[title].exists, "Missing Help command: \(title)")
         }
         app.typeKey(.escape, modifierFlags: [])

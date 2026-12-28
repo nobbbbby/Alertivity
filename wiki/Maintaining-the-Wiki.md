@@ -6,6 +6,12 @@ Markdown sources are kept in the app repository’s `wiki/` directory. GitHub st
 
 These pages were checked against source commit `826cde1` on October 20, 2026, including Free and Pro settings, purchase states, custom Auto Switch priorities, tab help, and the notification timing footer. Home notes the version covered. Recheck it against a verified Store version when preparing a release.
 
+## App help
+
+In both builds, **Help → Alertivity Help** (⌘?) opens the published [wiki home page](https://github.com/nobbbbby/Alertivity/wiki) in the default browser. Reading help requires internet access. The app has no offline copy.
+
+Edit the Markdown here and run `python3 scripts/test-wiki-links.py` from the app repository to check the six user guides and section links. Publish the reviewed files to the separate wiki repository as described below. Existing installations see the published changes the next time they open Help, without an app update.
+
 ## Page reference
 
 | Topic | Page |

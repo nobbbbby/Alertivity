@@ -39,7 +39,7 @@ See [Metrics and status](wiki/Metrics-and-Status.md) for examples and [the devel
 
 ## Documentation
 
-Read the [GitHub wiki](https://github.com/nobbbbby/Alertivity/wiki) for settings, notifications, troubleshooting, and development. Page sources are in [wiki/](wiki/Home.md); see [Editing the wiki](wiki/Maintaining-the-Wiki.md) to publish updates.
+Choose **Help → Alertivity Help** (⌘?) to open the online [GitHub wiki](https://github.com/nobbbbby/Alertivity/wiki) for settings, notifications, troubleshooting, and development. Page sources are in [wiki/](wiki/Home.md); see [Editing the wiki](wiki/Maintaining-the-Wiki.md) to publish updates.
 
 ## Choose a Version
 

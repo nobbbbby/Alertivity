@@ -12,6 +12,7 @@ struct AlertivityCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .help) {
+            HelpLink()
             OnboardingLink(settings: settings)
             Divider()
             WriteReviewButton(store: reviewStore)
