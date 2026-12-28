@@ -55,6 +55,8 @@ Alertivity Pro is a one-time in-app purchase for custom system thresholds, notif
 
 Build from source to unlock process-level activity, process CPU and memory detection thresholds, ignored-process rules, and quick actions for Activity Monitor or force quit. The open-source build remains fully unlocked, including all monitoring customization; no Pro purchase is required.
 
+Click a CPU, Memory, Disk, or Network row in the menu bar to launch Activity Monitor on the matching tab. If Activity Monitor is already running, Alertivity brings it forward and preserves the current tab. Metric clicks require no Accessibility permission.
+
 ## Build from Source
 
 Requirements: **macOS 14 (Sonoma) or later** and a compatible stable Xcode. See the [developer guide](wiki/Developer-Guide.md) for tooling details.

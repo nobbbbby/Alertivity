@@ -48,4 +48,22 @@ import Testing
 
         expectEqual(whitelistedPath, processPath)
     }
+
+    @Test
+    func menuStatusViewProvidesOpenActivityMonitorActionForAllMetrics() {
+        var openedMetrics: [MetricMenuSelection] = []
+        let view = MenuStatusView(
+            metrics: .previewNormal,
+            onOpenActivityMonitor: { metric in
+                openedMetrics.append(metric)
+            }
+        )
+        _ = view.body
+
+        for metric in MetricMenuSelection.allCases {
+            view.onOpenActivityMonitor(metric)
+        }
+
+        expectEqual(openedMetrics, MetricMenuSelection.allCases)
+    }
 }

@@ -4,13 +4,18 @@ import SwiftUI
 struct MenuStatusView: View {
     let metrics: ActivityMetrics
     let onAddToWhitelist: (String) -> Void
+    let onOpenActivityMonitor: (MetricMenuSelection) -> Void
 
     init(
         metrics: ActivityMetrics,
-        onAddToWhitelist: @escaping (String) -> Void = { _ in }
+        onAddToWhitelist: @escaping (String) -> Void = { _ in },
+        onOpenActivityMonitor: @escaping (MetricMenuSelection) -> Void = { metric in
+            ProcessActions.openActivityMonitor(for: metric)
+        }
     ) {
         self.metrics = metrics
         self.onAddToWhitelist = onAddToWhitelist
+        self.onOpenActivityMonitor = onOpenActivityMonitor
     }
 
     var body: some View {
@@ -39,25 +44,40 @@ struct MenuStatusView: View {
             Divider()
 
             if metrics.hasLiveData {
-                MenuMetricRow(
-                    systemImage: "cpu",
-                    value: metrics.cpuUsage.formatted(.percent.precision(.fractionLength(0)))
-                )
+                VStack(alignment: .leading, spacing: 2) {
+                    MenuMetricRow(
+                        metric: .cpu,
+                        metrics: metrics,
+                        value: metrics.cpuUsage.formatted(.percent.precision(.fractionLength(0)))
+                    ) {
+                        onOpenActivityMonitor(.cpu)
+                    }
 
-                MenuMetricRow(
-                    systemImage: "memorychip",
-                    value: metrics.memoryUsage.formatted(.percent.precision(.fractionLength(0)))
-                )
+                    MenuMetricRow(
+                        metric: .memory,
+                        metrics: metrics,
+                        value: metrics.memoryUsage.formatted(.percent.precision(.fractionLength(0)))
+                    ) {
+                        onOpenActivityMonitor(.memory)
+                    }
 
-                MenuMetricRow(
-                    systemImage: "internaldrive",
-                    value: metrics.disk.formattedReadWriteSummary
-                )
+                    MenuMetricRow(
+                        metric: .disk,
+                        metrics: metrics,
+                        value: metrics.disk.formattedReadWriteSummary
+                    ) {
+                        onOpenActivityMonitor(.disk)
+                    }
 
-                MenuMetricRow(
-                    systemImage: "arrow.up.arrow.down",
-                    value: "↓ \(metrics.network.formattedDownload)/s • ↑ \(metrics.network.formattedUpload)/s"
-                )
+                    MenuMetricRow(
+                        metric: .network,
+                        metrics: metrics,
+                        value: "↓ \(metrics.network.formattedDownload)/s • ↑ \(metrics.network.formattedUpload)/s"
+                    ) {
+                        onOpenActivityMonitor(.network)
+                    }
+                }
+                .padding(.horizontal, -6)
 
                 if displayStatus.trigger != .disk && !metrics.highActivityProcesses.isEmpty {
                     Divider()
@@ -105,34 +125,65 @@ struct MenuStatusView: View {
 }
 
 private struct MenuMetricRow: View {
-    let systemImage: String
+    let metric: MetricMenuSelection
+    let metrics: ActivityMetrics
     let title: String?
     let value: String
+    let action: () -> Void
+    @State private var isHovering = false
 
-    init(systemImage: String, title: String? = nil, value: String) {
-        self.systemImage = systemImage
+    init(
+        metric: MetricMenuSelection,
+        metrics: ActivityMetrics,
+        title: String? = nil,
+        value: String,
+        action: @escaping () -> Void
+    ) {
+        self.metric = metric
+        self.metrics = metrics
         self.title = title
         self.value = value
+        self.action = action
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Image(systemName: systemImage)
-                .font(.system(size: 14, weight: .medium))
-                .frame(width: 20, alignment: .center)
+        Button(action: action) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Image(systemName: metric.symbolName)
+                    .font(.system(size: 14, weight: .medium))
+                    .frame(width: 20, alignment: .center)
 
-            if let title {
-                Text(title)
-                    .font(.system(size: 13, weight: .semibold))
+                if let title {
+                    Text(title)
+                        .font(.system(size: 13, weight: .semibold))
+                }
+
+                Spacer(minLength: 8)
+
+                Text(value)
+                    .font(.system(size: 13))
+                    .monospacedDigit()
+                    .foregroundStyle(.primary)
             }
-
-            Spacer(minLength: 8)
-
-            Text(value)
-                .font(.system(size: 13))
-                .monospacedDigit()
-                .foregroundStyle(.primary)
+            .padding(.vertical, 4)
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(Color.accentColor.opacity(isHovering ? 0.14 : 0))
+            )
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .onHover { over in
+            isHovering = over
+        }
+        .animation(.easeInOut(duration: 0.12), value: isHovering)
+        .help(Text("notifications.action.showInActivityMonitor"))
+        .accessibilityLabel(metric.title)
+        .accessibilityValue(metric.accessibilityValue(for: metrics))
+        .accessibilityHint(Text("notifications.action.showInActivityMonitor"))
+        .accessibilityIdentifier("menu.metric.\(metric.rawValue)")
     }
 }
 
