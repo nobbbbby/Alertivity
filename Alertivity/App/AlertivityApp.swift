@@ -32,20 +32,12 @@ struct AlertivityApp: App {
             isInserted: $isMenuBarInserted
         ) {
             MenuExtraContainer {
-                VStack(alignment: .leading, spacing: 5) {
-                    MenuStatusView(
-                        metrics: menuMetrics,
-                        onAddToWhitelist: { path in
-                            settings.ignoreProcess(at: path)
-                        }
-                    )
-                    .padding(6)
-
-                    Divider()
-                    SettingsMenuLinkRow()
-                }
-                .frame(minWidth: 220, alignment: .leading)
-                .padding(6)
+                MenuExtraContentView(
+                    metrics: menuMetrics,
+                    onAddToWhitelist: { path in
+                        settings.ignoreProcess(at: path)
+                    }
+                )
             }
             
         } label: {
@@ -509,6 +501,34 @@ private enum SettingsWindowCoordinator {
         }
         window.makeKeyAndOrderFront(nil)
         AppLogger.lifecycle.debug("Requested Settings window foreground presentation")
+    }
+}
+
+private struct MenuExtraContentView: View {
+    let metrics: ActivityMetrics
+    let onAddToWhitelist: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            MenuStatusView(
+                metrics: metrics,
+                onAddToWhitelist: onAddToWhitelist,
+                onOpenActivityMonitor: { metric in
+                    dismiss()
+                    // Close the menu extra before activating Activity Monitor so the popover never lingers.
+                    DispatchQueue.main.async {
+                        ProcessActions.openActivityMonitor(for: metric)
+                    }
+                }
+            )
+            .padding(6)
+
+            Divider()
+            SettingsMenuLinkRow()
+        }
+        .frame(minWidth: 220, alignment: .leading)
+        .padding(6)
     }
 }
 

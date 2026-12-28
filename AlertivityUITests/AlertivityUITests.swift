@@ -5,6 +5,25 @@ final class AlertivityUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    func testMenuBarMetricsAreClickableButtons() {
+        let app = launchApp()
+        app.launch()
+        let skip = app.buttons["onboarding.skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 8))
+        skip.click()
+        XCTAssertTrue(skip.waitForNonExistence(timeout: 3))
+
+        let statusItem = app.descendants(matching: .statusItem).firstMatch
+        XCTAssertTrue(statusItem.waitForExistence(timeout: 5))
+        statusItem.click()
+
+        for identifier in ["menu.metric.cpu", "menu.metric.memory", "menu.metric.disk", "menu.metric.network"] {
+            let button = app.buttons[identifier]
+            XCTAssertTrue(button.waitForExistence(timeout: 5), "Missing clickable metric button: \(identifier)\n\(app.debugDescription)")
+            XCTAssertTrue(button.isEnabled, "Expected metric button to be enabled: \(identifier)")
+        }
+    }
+
     func testGroupedSettingsRowsAndDependencies() {
         let app = launchApp()
         app.launch()
